@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+/* ─── ClaimPilot Design System ───
+ * Wealthsimple-inspired: monochromatic, editorial, green-means-money.
+ * See designsystem.md for full spec.
+ */
+
+@theme {
+  /* Core palette */
+  --color-black: #0A0A0A;
+  --color-charcoal: #3D3D3D;
+  --color-stone: #6E6E6E;
+  --color-mist: #E8E8E8;
+  --color-fog: #F5F5F3;
+  --color-white: #FFFFFF;
+
+  /* Accent — green is sacred, only for dollar amounts */
+  --color-vault: #0B8A4B;
+  --color-vault-light: #E6F4ED;
+
+  /* Functional */
+  --color-active: #0A0A0A;
+  --color-waiting: #B8860B;
+  --color-waiting-light: #FDF6E3;
+  --color-disabled: #C4C4C4;
+
+  /* Semantic aliases for Tailwind utilities */
+  --color-surface: #FFFFFF;
+  --color-page: #F5F5F3;
+  --color-border: #E8E8E8;
+  --color-border-hover: #C4C4C4;
+
+  /* Font */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    background-color: var(--color-fog);
+    color: var(--color-black);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* Tabular nums on anything that might show a dollar amount */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ─── Dark Mode ─── */
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-black: #EDEDED;
+    --color-charcoal: #B0B0B0;
+    --color-stone: #888888;
+    --color-mist: #2A2A2A;
+    --color-fog: #111111;
+    --color-white: #1A1A1A;
+
+    /* Vault Green stays — it pops harder on dark */
+    --color-vault: #0B8A4B;
+    --color-vault-light: #0B3D24;
+
+    --color-active: #EDEDED;
+    --color-waiting: #D4A843;
+    --color-waiting-light: #2A2311;
+    --color-disabled: #555555;
+
+    --color-surface: #1A1A1A;
+    --color-page: #111111;
+    --color-border: #2A2A2A;
+    --color-border-hover: #444444;
+  }
+
+  body {
+    background-color: var(--color-fog);
+    color: var(--color-black);
+  }
+}
+
+/* ─── Typography Classes ───
+ * Two weights: 400 (body) and 600 (everything else).
+ * Negative letter-spacing on headings = expensive feel.
+ */
+
+.type-dollar {
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--color-vault);
+  font-variant-numeric: tabular-nums;
+}
+
+.type-page-heading {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+}
+
+.type-section-heading {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-black);
+}
+
+.type-body {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+}
+
+.type-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--color-stone);
+}
+
+.type-overline {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+/* ─── Animations ───
+ * Slow and confident. Nothing snaps. Everything eases.
+ * 300-500ms. No bounce, no spring, no overshoot.
+ */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes crossfade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes count-up {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 400ms ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 250ms ease both;
+}
+
+.animate-crossfade {
+  animation: crossfade-in 300ms ease both;
+}
+
+.animate-count-up {
+  animation: count-up 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* Staggered card entry */
+.stagger-children > * {
+  animation: fade-in-up 400ms ease-out both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 480ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 560ms; }
+.stagger-children > *:nth-child(9) { animation-delay: 640ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 720ms; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-mist);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-stone);
+}
